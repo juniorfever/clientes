@@ -1,0 +1,380 @@
+/* MURAM ARQUITETURA — sistema do site.
+   Uma regua so: tudo que e conteudo vive dentro de .wrap, com a mesma margem esquerda e direita.
+   Fonte Oxygen (a mesma do site atual). Preto e branco da marca. */
+
+:root{
+  --tinta:#111111;
+  --tinta-2:#55585c;
+  --tinta-3:#8d8f92;
+  --linha:#e3e2e0;
+  --papel:#ffffff;
+  --papel-2:#f5f4f2;
+  --borda:clamp(20px,5vw,72px);
+  --max:1280px;
+  --topo:92px;
+  --faixa:clamp(56px,8vw,112px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Oxygen',tahoma,arial,sans-serif;
+  font-weight:300;
+  color:var(--tinta);
+  background:var(--papel);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+/* height:auto e obrigatorio: o atributo height="" do HTML entra como estilo de apresentacao
+   e vence o aspect-ratio, esticando o cartao. */
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* A regua. Nada de conteudo fora dela. */
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--borda)}
+
+.pular{position:absolute;left:-9999px;top:0;background:var(--tinta);color:#fff;padding:12px 20px;z-index:200}
+.pular:focus{left:0}
+
+/* ---------- topo: barra limpa sobre a foto, sem caixa, na mesma regua do conteudo.
+   Ao rolar vira uma barra branca fixa. Nada aqui cobre o titulo das paginas internas. ---------- */
+.topo{position:absolute;inset:0 0 auto 0;z-index:110;transition:background .3s ease,box-shadow .3s ease}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--topo)}
+.marca{display:flex;align-items:flex-end;gap:15px}
+.marca svg{width:86px;height:auto;fill:#fff;flex:none;transition:fill .3s ease}
+.marca small{
+  font-size:8.5px;letter-spacing:.3em;color:rgba(255,255,255,.7);
+  text-transform:lowercase;white-space:nowrap;transition:color .3s ease;padding-bottom:3px;
+}
+
+.menu{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
+/* todos os itens do menu sao <a> com as mesmas medidas, inclusive o que abre o submenu:
+   e o que mantem a linha de base alinhada. */
+.menu > a,.pai > a{
+  display:block;font-size:13px;line-height:1.3;letter-spacing:.16em;color:#fff;cursor:pointer;
+  padding-bottom:6px;border-bottom:1px solid transparent;
+  transition:border-color .22s,color .22s;
+}
+.menu > a:hover,.pai:hover > a,.menu > a[aria-current=page],.pai > a[aria-current=page]{
+  border-bottom-color:rgba(255,255,255,.55);
+}
+.pai{position:relative;display:block}
+.pai ul{
+  position:absolute;top:28px;left:-20px;min-width:196px;background:var(--papel);
+  list-style:none;padding:10px 0;box-shadow:0 20px 44px rgba(0,0,0,.16);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:.22s;
+}
+.pai:hover ul,.pai:focus-within ul{opacity:1;visibility:visible;transform:none}
+.pai li a{display:block;padding:9px 24px;border:0;color:var(--tinta-2);font-size:13px}
+.pai li a:hover{background:var(--papel-2);color:var(--tinta)}
+.abrir{display:none;background:none;border:0;cursor:pointer;padding:6px 0}
+.abrir span{display:block;width:26px;height:2px;background:#fff;margin:5px 0;transition:background .3s}
+
+/* barra branca ao rolar */
+.topo.fixo{position:fixed;background:var(--papel);box-shadow:0 1px 0 var(--linha)}
+.topo.fixo .marca svg{fill:var(--tinta)}
+.topo.fixo .marca small{color:var(--tinta-3)}
+.topo.fixo .menu > a,.topo.fixo .pai > a{color:var(--tinta-2)}
+.topo.fixo .menu > a:hover,.topo.fixo .pai:hover > a,
+.topo.fixo .menu > a[aria-current=page],.topo.fixo .pai > a[aria-current=page]{
+  color:var(--tinta);border-bottom-color:rgba(17,17,17,.45);
+}
+.topo.fixo .abrir span{background:var(--tinta)}
+
+/* ---------- abertura ---------- */
+.capa{position:relative;background:#0b0b0b;overflow:hidden;min-height:clamp(460px,100svh,820px)}
+.capa .quadro{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.capa .quadro.ativo{opacity:1}
+.capa .quadro img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.capa .veu{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 190px),
+    linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.52) 46%,rgba(0,0,0,.34) 100%);
+}
+.capa .wrap{position:relative;z-index:3;min-height:clamp(460px,100svh,820px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--topo) + 20px);padding-bottom:clamp(38px,6vw,64px);color:#fff}
+.capa h1{font-size:clamp(34px,5.4vw,66px);font-weight:700;line-height:1.02;letter-spacing:.01em}
+.capa .lema{font-size:clamp(18px,2.5vw,31px);font-weight:300;line-height:1.3;margin-top:10px;color:#f0efed}
+.capa .pe{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(26px,4vw,44px)}
+.capa .acoes{display:flex;gap:10px;align-items:center}
+.btn{
+  display:inline-block;border:1px solid var(--tinta);background:var(--tinta);color:#fff;
+  padding:14px 28px;font-size:12.5px;letter-spacing:.2em;cursor:pointer;
+  transition:transform .18s,background .22s,color .22s,border-color .22s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.claro{background:#fff;border-color:#fff;color:var(--tinta)}
+.btn.vazado{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn.vazado:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+.btn.escuro{background:transparent;border-color:var(--linha);color:var(--tinta-2)}
+.btn.escuro:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.passos{display:flex;gap:8px}
+.passos button{width:40px;height:40px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;cursor:pointer;line-height:1;transition:.22s}
+.passos button:hover{background:#fff;color:var(--tinta)}
+.rotulo{font-size:11px;letter-spacing:.26em;color:rgba(255,255,255,.72);text-transform:uppercase}
+.rotulo b{display:block;font-size:15px;font-weight:400;letter-spacing:.06em;color:#fff;text-transform:none;margin-top:4px}
+
+/* cabecalho das paginas internas: mesma foto grande, mesmo nav branco por cima */
+.folha{position:relative;background:#0b0b0b;overflow:hidden;min-height:clamp(360px,52vh,520px);display:flex;align-items:flex-end}
+.folha > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.folha .veu{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.7) 0,rgba(0,0,0,.1) 190px),
+    linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.74) 42%,rgba(0,0,0,.5) 100%);
+}
+.folha .wrap{position:relative;z-index:3;color:#fff;padding-top:calc(var(--topo) + clamp(34px,5vw,60px));padding-bottom:clamp(32px,5vw,56px)}
+.folha .trilha{font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.72);text-transform:uppercase;margin-bottom:10px}
+.folha .trilha a:hover{color:#fff;border-bottom:1px solid #fff}
+.folha h1{font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:.08em;line-height:1.1}
+.folha h1 span{font-weight:300;color:rgba(255,255,255,.62)}
+.folha p{max-width:58ch;margin-top:12px;color:rgba(255,255,255,.84)}
+
+/* ---------- secoes ---------- */
+.secao{padding-block:var(--faixa)}
+.secao.cinza{background:var(--papel-2)}
+.titulo{font-size:clamp(24px,3.2vw,38px);font-weight:700;letter-spacing:.12em;line-height:1.2;margin-bottom:clamp(24px,3.4vw,44px)}
+.titulo span{font-weight:300;color:#b9b7b4}
+.topo-secao{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3.4vw,44px)}
+.topo-secao .titulo{margin:0}
+.link-mais{font-size:12.5px;letter-spacing:.18em;color:var(--tinta-2);border-bottom:1px solid var(--linha);padding-bottom:4px;transition:.22s}
+.link-mais:hover{color:var(--tinta);border-color:var(--tinta)}
+
+/* ---------- quem somos ---------- */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,70px);align-items:stretch}
+.par p{max-width:52ch;margin-bottom:18px;color:var(--tinta-2)}
+.numeros{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,46px);margin-top:32px;padding-top:28px;border-top:1px solid var(--linha)}
+.numeros b{display:block;font-size:32px;font-weight:700;line-height:1}
+.numeros span{font-size:11.5px;letter-spacing:.17em;color:var(--tinta-2)}
+.par > img{width:100%;height:100%;min-height:clamp(300px,34vw,440px);object-fit:cover}
+@media(max-width:860px){.par{grid-template-columns:1fr}}
+
+/* ---------- grade de projetos ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtros a,.filtros button{
+  font-size:12.5px;letter-spacing:.16em;color:var(--tinta-2);background:none;
+  border:1px solid var(--linha);padding:9px 20px;cursor:pointer;transition:.22s
+}
+.filtros a:hover,.filtros button:hover{border-color:var(--tinta);color:var(--tinta)}
+.filtros [aria-current=page],.filtros [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+.cartao{display:block;position:relative;overflow:hidden;background:#0b0b0b}
+.cartao .moldura{overflow:hidden}
+.cartao img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s ease}
+.cartao:hover img{transform:scale(1.03)}
+.cartao::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.74),rgba(0,0,0,0) 54%);pointer-events:none}
+.cartao .nome{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;color:#fff}
+.cartao .nome span{display:block;font-size:10.5px;letter-spacing:.26em;color:rgba(255,255,255,.75);text-transform:uppercase;margin-bottom:4px}
+.cartao .nome b{font-size:16.5px;font-weight:400;letter-spacing:.05em}
+.cartao.oculto{display:none}
+.grade.quatro{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.grade.quatro{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grade{grid-template-columns:1fr}}
+
+.centro{display:flex;justify-content:center;margin-top:clamp(26px,3.4vw,40px)}
+
+/* ---------- faixa de destaque, largura total ---------- */
+.faixa-cheia{position:relative;min-height:clamp(340px,52vh,520px);display:flex;align-items:flex-end;overflow:hidden;background:#0b0b0b}
+.faixa-cheia > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.faixa-cheia .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.42) 55%,rgba(0,0,0,.26) 100%)}
+.faixa-cheia .wrap{position:relative;z-index:3;color:#fff;padding-block:clamp(34px,5vw,58px)}
+.faixa-cheia .rotulo{margin-bottom:10px}
+.faixa-cheia h2{font-size:clamp(26px,3.4vw,42px);font-weight:700;letter-spacing:.06em;line-height:1.12;max-width:16ch}
+.faixa-cheia p{max-width:46ch;margin-top:12px;color:rgba(255,255,255,.84)}
+.faixa-cheia .btn{margin-top:26px}
+
+/* ---------- contato ---------- */
+.contato-par{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:start}
+.contato-par .linha{padding:20px 0;border-top:1px solid rgba(255,255,255,.14)}
+.contato-par .linha:first-of-type{border-top:0;padding-top:0}
+.contato-par h4{font-size:10.5px;letter-spacing:.28em;font-weight:400;color:#8d8d8d;margin-bottom:10px}
+.contato-par .tel{font-size:clamp(30px,4.6vw,56px);font-weight:300;letter-spacing:.01em;line-height:1.05;display:inline-block}
+.contato-par .email{font-size:clamp(16px,1.8vw,21px);font-weight:300;display:inline-block;margin-top:6px}
+.contato-par .tel:hover,.contato-par .email:hover{border-bottom:1px solid currentColor}
+.contato-par .redes{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.contato-par address{font-style:normal;font-size:16px;line-height:1.8;color:#e9e9e7}
+.contato-par .tecnica{margin-top:14px}
+.contato-par .tecnica b{display:block;font-weight:400;font-size:16px}
+.contato-par .tecnica span{font-size:13px;color:#9c9c9c}
+@media(max-width:860px){.contato-par{grid-template-columns:1fr}}
+
+/* ---------- equipe ---------- */
+.fichas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.ficha{background:var(--papel);border:1px solid var(--linha);display:flex;flex-direction:column}
+.ficha img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;filter:grayscale(1);transition:filter .5s}
+.ficha:hover img{filter:grayscale(0)}
+.ficha .dentro{padding:22px 24px 26px}
+.ficha h3{font-size:16.5px;font-weight:700;letter-spacing:.04em;margin-bottom:3px}
+.ficha .cau{display:block;font-size:11px;letter-spacing:.2em;color:var(--tinta-3);margin-bottom:12px}
+.ficha ul{list-style:none;display:grid;gap:8px}
+.ficha li{font-size:13px;line-height:1.5;color:var(--tinta-2);padding-left:13px;position:relative}
+.ficha li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--tinta)}
+@media(max-width:900px){.fichas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fichas{grid-template-columns:1fr}}
+
+/* ---------- clientes ---------- */
+.logos{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.logos div{border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);display:grid;place-items:center;padding:24px 18px;min-height:112px}
+.logos img{max-height:54px;width:auto;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.72;transition:.3s}
+.logos div:hover img{filter:grayscale(0);opacity:1}
+@media(max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.logos{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- galeria de projeto ---------- */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.6vw,22px)}
+.galeria .foto{
+  display:block;padding:0;border:0;background:var(--papel-2);
+  overflow:hidden;cursor:zoom-in;position:relative;
+}
+.galeria .foto img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .7s ease}
+.galeria .foto:hover img{transform:scale(1.03)}
+.galeria .larga{grid-column:1 / -1}
+.galeria .larga img{aspect-ratio:2/1}
+
+/* ---------- visualizador de galeria ---------- */
+.lupa{
+  position:fixed;inset:0;z-index:500;background:#0a0a0a;
+  display:none;align-items:center;justify-content:center;
+}
+.lupa[open],.lupa.aberta{display:flex}
+.lupa figure{margin:0;max-width:min(1500px,94vw);max-height:84vh;display:flex;align-items:center;justify-content:center}
+.lupa img{max-width:min(1500px,94vw);max-height:84vh;width:auto;height:auto;object-fit:contain}
+.lupa .fechar{
+  position:absolute;top:18px;right:clamp(16px,4vw,42px);
+  width:46px;height:46px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;
+  font-size:22px;line-height:1;cursor:pointer;transition:.22s;
+}
+.lupa .fechar:hover{background:#fff;color:#111;border-color:#fff}
+.lupa .passo{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:52px;height:52px;border:1px solid rgba(255,255,255,.34);background:rgba(0,0,0,.3);color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;transition:.22s;
+}
+.lupa .passo:hover{background:#fff;color:#111;border-color:#fff}
+.lupa .anterior{left:clamp(10px,2.4vw,34px)}
+.lupa .proxima{right:clamp(10px,2.4vw,34px)}
+.lupa .conta{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.76);font-size:12px;letter-spacing:.24em;
+}
+.lupa .titulo-foto{
+  position:absolute;top:24px;left:clamp(16px,4vw,42px);
+  color:#fff;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+}
+body.travado{overflow:hidden}
+@media(max-width:620px){
+  /* no celular as setas descem para a base, para nao cobrirem a foto */
+  .lupa .passo{width:46px;height:46px;top:auto;bottom:20px;transform:none}
+  .lupa .anterior{left:calc(50% - 56px)}
+  .lupa .proxima{right:calc(50% - 56px)}
+  .lupa .conta{bottom:84px}
+  .lupa img,.lupa figure{max-height:66vh}
+}
+@media(max-width:620px){.galeria{grid-template-columns:1fr}.galeria .larga{grid-column:auto}}
+.ficha-projeto{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--linha);margin-bottom:var(--faixa)}
+.ficha-projeto h4{font-size:11px;letter-spacing:.26em;color:var(--tinta-3);font-weight:400;margin-bottom:8px}
+.ficha-projeto p{color:var(--tinta-2)}
+@media(max-width:760px){.ficha-projeto{grid-template-columns:1fr;gap:20px}}
+.vizinhos{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- contato ---------- */
+.escuro{background:var(--tinta);color:#fff}
+.escuro .titulo span{color:#5a5a5a}
+.colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.colunas h4{font-size:11px;letter-spacing:.28em;font-weight:400;color:#8d8d8d;margin-bottom:12px}
+.colunas p,.colunas a{color:#e9e9e7;font-size:15px}
+.colunas .destaque{font-size:clamp(20px,2.4vw,28px);font-weight:300;display:inline-block;margin-bottom:6px}
+.colunas .nota{font-size:13px;color:#9c9c9c}
+.colunas a:not(.btn):hover{border-bottom:1px solid currentColor}
+@media(max-width:760px){.colunas{grid-template-columns:1fr}}
+
+/* ---------- rodape ---------- */
+.rodape{background:#0a0a0a;color:#7a7a7a;padding-block:22px;font-size:12px;letter-spacing:.06em}
+.rodape .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.rodape a:hover{color:#ddd}
+
+/* ---------- whatsapp ---------- */
+.zap{position:fixed;right:20px;bottom:20px;z-index:120;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .18s}
+.zap:hover{transform:translateY(-2px)}
+.zap svg{width:27px;height:27px;fill:#fff}
+
+/* ---------- entrada ---------- */
+html.js .sobe{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .8s ease,transform .8s ease;
+  transition-delay:var(--d,0ms);
+}
+html.js .sobe.visivel{opacity:1;transform:none}
+
+/* a pagina inteira entra com um fade curto; e animacao pura de CSS, entao acontece
+   mesmo se o JS nao rodar */
+@keyframes entrar-pagina{from{opacity:0}to{opacity:1}}
+body{animation:entrar-pagina .45s ease both}
+
+/* o cabecalho das paginas internas entra junto com a foto */
+@keyframes subir-folha{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.folha .wrap > *{animation:subir-folha .8s ease both}
+.folha .trilha{animation-delay:.1s}
+.folha h1{animation-delay:.18s}
+.folha p{animation-delay:.28s}
+@keyframes crescer-foto{from{transform:scale(1.06)}to{transform:none}}
+.folha > img,.capa .quadro.ativo img{animation:crescer-foto 1.6s ease both}
+
+@media(prefers-reduced-motion:reduce){
+  html.js .sobe{opacity:1;transform:none;transition:none}
+  .capa .quadro{transition:none}
+  body,.folha .wrap > *,.folha > img,.capa .quadro.ativo img{animation:none}
+}
+
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.capa :focus-visible,.escuro :focus-visible,.rodape :focus-visible{outline-color:#fff}
+
+/* ---------- celular ---------- */
+@media(max-width:820px){
+  .abrir{display:block;position:relative;z-index:170}
+  .abrir[aria-expanded="true"] span{background:var(--tinta)}
+  .menu{
+    position:fixed;inset:0;background:var(--papel);display:none;
+    flex-direction:column;align-items:stretch;gap:0;padding:112px var(--borda) 48px;overflow-y:auto;z-index:150;
+  }
+  .menu.aberto{display:flex}
+  /* no celular o menu e uma folha branca: o texto precisa ser escuro, e o submenu
+     deixa de flutuar para virar uma lista indentada */
+  .menu > a,.pai > a{
+    display:block;padding:15px 0;border-bottom:1px solid var(--linha);
+    font-size:16px;color:var(--tinta);border-top:0;
+  }
+  .menu > a:hover,.pai:hover > a,.menu > a[aria-current=page],.pai > a[aria-current=page]{
+    border-bottom-color:var(--tinta);
+  }
+  .pai ul{
+    position:static;opacity:1;visibility:visible;transform:none;
+    box-shadow:none;background:none;padding:0 0 0 18px;min-width:0;
+  }
+  .pai li a{padding:12px 0;font-size:14.5px;color:var(--tinta-2)}
+  .marca{padding:16px 20px 18px;z-index:160}
+  .marca svg{width:74px}
+  .marca small{display:none}
+  .capa .wrap{padding-bottom:96px}
+  .capa .pe{flex-direction:column;align-items:flex-start;gap:18px}
+  /* na coluna estreita o veu precisa vir de baixo, senao o texto cai sobre a foto clara */
+  /* na coluna estreita o texto cai no meio da foto, entao o veu precisa ser mais forte ali */
+  .capa .veu,.folha .veu,.faixa-cheia .veu{
+    background:
+      linear-gradient(to bottom,
+        rgba(0,0,0,.82) 0,
+        rgba(0,0,0,.46) 140px,
+        rgba(0,0,0,.58) 45%,
+        rgba(0,0,0,.78) 72%,
+        rgba(0,0,0,.93) 100%);
+  }
+  .capa .acoes{width:100%;flex-direction:column;align-items:stretch}
+  .capa .acoes .btn{text-align:center}
+  .capa .acoes:last-child{flex-direction:row;align-items:center;justify-content:space-between}
+  .btn{padding:14px 22px}
+  .folha .wrap{padding-top:108px}
+}

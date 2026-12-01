@@ -1,0 +1,8 @@
+[
+ { "nome": "Adriana Nunes Machado", "img": "img/equipe/ADRI-681x1024.jpg", "cau": "CAU A56748-5", "form": ["Graduação em Arquitetura e Urbanismo na Universidade Federal do Rio Grande do Sul – UFRGS", "MBA em Construção Civil: Gestão, Tecnologia e Sustentabilidade na Universidade do Vale do Rio dos Sinos - Unisinos", "MBA em Gestão de Escritórios de Arquitetura (em andamento) - IPOG"] },
+ { "nome": "Camila Cima Ahlert", "img": "img/equipe/Camila-190-scaled-e1781546329906-862x1024.jpg", "cau": "CAU A93704-5", "form": ["Graduação em Arquitetura e Urbanismo na Universidade do Vale do Taquari - Univates", "Pós Graduação em Arquitetura de Interiores - UniRitter"] },
+ { "nome": "Carolina Driemeyer Bacci", "img": "img/equipe/Carol-55-scaled-e1781546345623-946x1024.jpg", "cau": null, "form": ["Graduação em Arquitetura e Urbanismo na Universidade do Vale do Taquari - Univates", "Master em Neuroarquitetura - IPOG"] },
+ { "nome": "Pedro Henrique Dall'Agnol Pasquali", "img": "img/equipe/Pedro-126-scaled-e1781546358366-932x1024.jpg", "cau": null, "form": ["Graduação em Arquitetura e Urbanismo na Universidade do Vale do Taquari - Univates", "Master em Paisagismo - IPOG"] },
+ { "nome": "Emanuela Marcon Bagnara", "img": "img/equipe/Manu-26-681x1024.jpg", "cau": null, "form": ["Acadêmica de Arquitetura e Urbanismo na Universidade do Vale do Taquari - Univates"] },
+ { "nome": "Marcelo Buffon Rodrigues", "img": "img/equipe/Marcelo-229-scaled-e1781546371603-842x1024.jpg", "cau": null, "form": ["Graduação em Arquitetura e Urbanismo na Universidade do Vale do Taquari - Univates"] }
+]
