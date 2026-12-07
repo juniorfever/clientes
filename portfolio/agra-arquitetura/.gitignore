@@ -1,0 +1,7 @@
+# Nada disto e o site: ferramenta, prova e material de trabalho.
+.taste-skill/
+shots/
+assets/
+*.md
+*.mjs
+map.json

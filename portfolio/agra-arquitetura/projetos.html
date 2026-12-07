@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obras da AGRA: indústria, saúde e moradia no Sul do Brasil</title>
+<meta name="description" content="Seis empreendimentos projetados pela AGRA, de Caxias do Sul ao Campeche: industrial, logística, saúde, varejo e moradia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Obras da AGRA: indústria, saúde e moradia no Sul do Brasil">
+<meta property="og:description" content="Seis empreendimentos no Rio Grande do Sul e em Santa Catarina. O maior deles soma 115 mil m² construídos.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png" type="image/png">
+<meta name="theme-color" content="#f4f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   AGRA Arquitetura. Folha de desenho: a pagina inteira e uma grade de tres
+   colunas com fios de 1px correndo de ponta a ponta. As celulas sem conteudo
+   levam hachura diagonal, e por isso o vazio le como papel, nao como buraco.
+   Cores e tipo vem do @agra.arquitetura. Italico em Instrument Serif so em
+   palavra de enfase.
+   ========================================================================= */
+:root{
+  --bg:#f4f3ee; --ink:#15231a; --muted:#6b7369; --accent:#2f5e3f; --sage:#aecb9c;
+  --line:#d6d4ca; --line-soft:#e2e0d6;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --pad:40px;            /* respiro lateral da folha */
+  --cell:24px;           /* respiro interno de cada celula */
+  --nav:84px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 16px/1.55 var(--sans); letter-spacing:-0.005em;
+  overflow-x:hidden;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,figure,blockquote{margin:0}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--ink);color:var(--bg);padding:12px 18px}
+.skip:focus{left:8px;top:8px}
+
+/* ---------------------------------------------------------------- a folha */
+.sheet{max-width:1440px;margin:0 auto;padding:0 var(--pad);position:relative}
+/* a hachura diagonal cobre a folha toda: e ela que faz o vazio ler como papel */
+.sheet > .row,.sheet > .obra,.sheet > .band{
+  background-image:repeating-linear-gradient(135deg,rgba(21,35,26,.035) 0 1px,transparent 1px 11px)}
+.sheet > .band{background-image:none}
+/* o conteudo fica sobre um veu do proprio fundo, para o texto nao brigar com a hachura */
+.cell > *,.obra__id > *,.obra__shot{position:relative}
+/* os dois fios verticais que atravessam a pagina inteira, nas divisas de coluna */
+.sheet::before{
+  content:"";position:absolute;inset:0 var(--pad);pointer-events:none;z-index:0;
+  background:
+    linear-gradient(to right,transparent calc(33.3333% - .5px),var(--line) calc(33.3333% - .5px),var(--line) calc(33.3333% + .5px),transparent calc(33.3333% + .5px)),
+    linear-gradient(to right,transparent calc(66.6666% - .5px),var(--line) calc(66.6666% - .5px),var(--line) calc(66.6666% + .5px),transparent calc(66.6666% + .5px));
+}
+/* e os dois fios de borda */
+.sheet::after{
+  content:"";position:absolute;inset:0 var(--pad);pointer-events:none;z-index:0;
+  border-left:1px solid var(--line);border-right:1px solid var(--line);
+}
+.row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.cell{padding:var(--cell);min-width:0}
+.cell--2{grid-column:span 2}
+/* o texto de apoio assenta no pe da linha: o olho desce da etiqueta para o titulo
+   e so entao para a direita e para baixo. E o que da a ordem de leitura. */
+.cell--low{align-self:end}
+.cell--3{grid-column:span 3}
+/* hachura: a celula vazia vira papel quadriculado em diagonal */
+.hatch{}
+
+/* ------------------------------------------------------------------- tipo */
+.eyebrow{display:flex;align-items:baseline;gap:12px;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+.eyebrow b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.eyebrow::after{content:"";height:1px;background:var(--line);flex:1 1 auto;align-self:center}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.display{font-weight:500;line-height:1.02;letter-spacing:-0.035em;
+  font-size:clamp(38px,6.6vw,92px)}
+.h2{font-weight:500;line-height:1.08;letter-spacing:-0.028em;
+  font-size:clamp(26px,2.9vw,42px)}
+.h3{font-weight:500;line-height:1.15;letter-spacing:-0.02em;font-size:clamp(20px,1.7vw,25px)}
+.lead{font-size:17px;line-height:1.6;color:var(--muted);max-width:46ch}
+.small{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:12.5px;letter-spacing:.01em;color:var(--ink)}
+
+/* botao de contorno com as marcas de canto da prancha */
+.mark{position:relative;display:inline-block}
+.mark > a,.mark > button{display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 34px;border:1px solid var(--ink);background:none;color:var(--ink);
+  font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;
+  transition:background-color .25s ease,color .25s ease}
+.mark > a:hover,.mark > button:hover{background:var(--ink);color:var(--bg)}
+.mark > a:active,.mark > button:active{transform:translateY(1px)}
+.mark::before,.mark::after{content:"";position:absolute;left:-7px;right:-7px;height:1px;background:var(--ink)}
+.mark::before{top:-7px}.mark::after{bottom:-7px}
+.mark > span{position:absolute;top:-7px;bottom:-7px;width:1px;background:var(--ink)}
+.mark > span:first-of-type{left:-7px}.mark > span:last-of-type{right:-7px}
+
+.solid{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;
+  background:var(--accent);color:var(--bg);text-decoration:none;font:500 15px/1 var(--sans);
+  transition:background-color .25s ease}
+.solid:hover{background:var(--ink)}
+
+.ul-link{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:border-color .25s ease}
+.ul-link:hover{border-color:var(--ink)}
+
+/* -------------------------------------------------------------------- nav */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .sheet::before,.topbar .sheet::after{display:none}
+.bar{display:flex;align-items:center;gap:28px;height:var(--nav);
+  border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 var(--cell)}
+.logo{font-weight:600;font-size:22px;letter-spacing:.06em;text-decoration:none}
+.menu{display:flex;gap:26px;margin-left:34px}
+.menu a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s ease}
+.menu a:hover{color:var(--ink)}
+.bar .solid{margin-left:auto}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--line);
+  background:none;cursor:pointer;align-items:center;justify-content:center}
+
+/* ------------------------------------------------------------------ heroi */
+.hero-type{padding:clamp(44px,5.4vw,76px) var(--cell) clamp(36px,4vw,56px)}
+.hero-type .display{max-width:14ch}
+.hero-facts{display:flex;flex-direction:column;justify-content:flex-end;gap:0}
+.hero-facts li{border-top:1px solid var(--line);padding:18px 0}
+.hero-facts li:first-child{border-top:0}
+.hero-facts b{display:block;font-weight:500;font-size:17px}
+.hero-facts span{font-size:13.5px;color:var(--muted)}
+.band{position:relative;z-index:1;border-top:1px solid var(--line)}
+.band video,.band img{width:100%;height:clamp(300px,52vh,560px);object-fit:cover}
+
+/* ------------------------------------------------------------------ numeros */
+.fig{font-weight:500;letter-spacing:-0.04em;line-height:.95;font-size:clamp(34px,3.2vw,46px);color:var(--accent)}
+
+/* -------------------------------------------------------------------- obra */
+.obra{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);
+  position:relative;z-index:1;text-decoration:none}
+.obra__id{padding:var(--cell);display:flex;flex-direction:column;gap:12px;min-height:0}
+.obra__line{font-size:15.5px;line-height:1.5;color:var(--muted);max-width:40ch}
+.obra__meta{margin-top:auto;display:flex;gap:30px}
+.obra__meta dt{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.obra__meta dd{margin:0;font-size:14.5px}
+.obra__shot{grid-column:span 2;padding:var(--cell);overflow:hidden}
+.obra__shot img{width:100%;height:290px;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.obra:hover .obra__shot img{transform:scale(1.03)}
+.obra:hover .obra__id .h3{text-decoration:underline;text-underline-offset:4px}
+
+/* ----------------------------------------------------------------- listas */
+.plus li{display:flex;gap:12px;padding:11px 0;font-size:16.5px;align-items:baseline}
+.plus li + li{border-top:1px solid var(--line-soft)}
+.plus i{font-style:normal;color:var(--accent);flex:none}
+.plus small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+
+/* ---------------------------------------------------------------- retrato */
+.portrait{padding:0;overflow:hidden}
+.portrait img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:52% 26%}
+.quote blockquote{font-size:19px;line-height:1.45;letter-spacing:-0.015em}
+.quote figcaption{margin-top:18px;font-size:13.5px;color:var(--muted)}
+
+/* --------------------------------------------------------------- formulario */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form .wide{grid-column:span 2}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--ink);
+  background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;border-radius:0}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:72px}
+
+.contacts li{border-top:1px solid var(--line-soft);padding:13px 0}
+.contacts li:first-child{border-top:0}
+.contacts a{text-decoration:none}
+.contacts a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ------------------------------------------------------------------ rodape */
+.foot-note{display:flex;gap:26px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.foot-links li{padding:6px 0}
+/* alvo de toque: no telefone todo link de lista e do rodape chega a 44px */
+@media (hover:none),(max-width:1023px){
+  .foot-links a,.contacts a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-links li{padding:0}
+  .logo{display:inline-flex;align-items:center;min-height:44px}
+}
+.foot-links a{text-decoration:none;color:var(--muted)}
+.foot-links a:hover{color:var(--ink)}
+
+/* ---------------------------------------------------------------- responsivo */
+@media (max-width:1023px){
+  :root{--pad:24px;--cell:22px;--nav:72px}
+  .sheet::before{background:linear-gradient(to right,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+  .row{grid-template-columns:repeat(2,1fr)}
+  .cell--2,.cell--3{grid-column:span 2}
+  .obra{grid-template-columns:1fr}
+  .obra__shot{grid-column:span 1}
+  .obra__id{min-height:0}
+  .menu{display:none}
+  .bar .solid{display:none}
+  .burger{display:inline-flex}
+}
+@media (max-width:639px){
+  :root{--pad:16px;--cell:18px}
+  .sheet::before{display:none}
+  .row{grid-template-columns:1fr}
+  .cell--2,.cell--3{grid-column:span 1}
+  .cell + .cell{border-top:1px solid var(--line)}
+  .hatch{display:none}
+  .form{grid-template-columns:1fr}
+  .form .wide{grid-column:span 1}
+  .obra__meta{gap:24px}
+  .portrait img{min-height:320px}
+}
+/* menu do telefone */
+.drawer{display:none}
+.drawer[data-open]{display:block;position:fixed;inset:var(--nav) 0 0;z-index:29;
+  background:var(--bg);border-top:1px solid var(--line);padding:var(--pad);overflow:auto}
+.drawer a{display:block;text-decoration:none;font-size:24px;font-weight:500;
+  padding:18px 0;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --------------------------------------------- pagina das obras (projetos) */
+/* Aqui a obra NAO e link: e o destino. Sem hover de ampliar nem sublinhado. */
+.sheet > .obra{background-image:repeating-linear-gradient(135deg,rgba(21,35,26,.035) 0 1px,transparent 1px 11px)}
+.obra:hover .obra__shot img{transform:none}
+.obra:hover .obra__id .h3{text-decoration:none}
+/* a foto pode respirar mais do que na home, porque aqui ela e o assunto */
+.obra__shot img{height:clamp(300px,34vw,430px)}
+/* o numero da obra fica na margem do titulo, como a numeracao das secoes da home */
+.obra__n{display:inline-block;min-width:44px;color:var(--muted);font-weight:500;
+  font-variant-numeric:tabular-nums;letter-spacing:0}
+.obra__meta{flex-wrap:wrap;row-gap:16px}
+@media (max-width:1023px){
+  .obra__n{min-width:0;margin-right:12px}
+  .obra__shot img{height:clamp(220px,46vw,320px)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="topbar">
+  <div class="sheet">
+    <div class="bar">
+      <a class="logo" href="index.html#top">AGRA</a>
+      <nav class="menu" aria-label="Principal">
+        <a href="index.html#empresa">Escritório</a>
+        <a href="projetos.html" aria-current="page">Obras</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+      <a class="solid" href="index.html#contato">Agendar uma conversa</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html#empresa">Escritório</a>
+  <a href="projetos.html" aria-current="page">Obras</a>
+  <a href="index.html#servicos">Serviços</a>
+  <a href="index.html#contato">Contato</a>
+</div>
+
+<main id="main">
+<div class="sheet" id="top">
+
+  <!-- ====================================================== abertura -->
+  <div class="row">
+    <div class="cell cell--2 hero-type">
+      <h1 class="display">Seis <span class="it">obras</span></h1>
+      <p class="lead" style="margin-top:28px">De Caxias do Sul ao Campeche. Indústria, logística, saúde, varejo e moradia, cada uma com o dado que o escritório publica sobre ela.</p>
+    </div>
+    <ul class="cell hero-facts">
+      <li><b>Caxias do Sul e Florianópolis</b><span>Rio Grande do Sul e Santa Catarina</span></li>
+      <li><b>Mais de 1 milhão de m²</b><span>Projetados em 25 anos</span></li>
+    </ul>
+  </div>
+
+  <!-- ====================================================== as obras -->
+  <div class="obra" id="samuara">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Industrial e logístico</span>
+      <h2 class="h3"><span class="obra__n">01</span>Samuara Business</h2>
+      <p class="obra__line">Um parque industrial e logístico implantado na encosta. Segundo o escritório, é o maior projeto industrial e logístico já aprovado na história da cidade.</p>
+      <dl class="obra__meta">
+        <div><dt>Área total</dt><dd>260 mil m²</dd></div>
+        <div><dt>Área construída</dt><dd>115 mil m²</dd></div>
+        <div><dt>Local</dt><dd>Caxias do Sul, RS</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/samuara.jpg" width="1500" height="839" srcset="img/samuara-440.jpg 440w, img/samuara-700.jpg 700w, img/samuara.jpg 1500w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="Os galpões do Samuara Business implantados na encosta, vistos de cima"></div>
+  </div>
+
+  <div class="obra" id="dalia">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Centro de distribuição</span>
+      <h2 class="h3"><span class="obra__n">02</span>Dália Alimentos</h2>
+      <p class="obra__line">Arquitetura industrial para a cooperativa. A área administrativa recebe pele de vidro e brises soleil, e o volume em ACM se destaca do corpo do galpão.</p>
+      <dl class="obra__meta">
+        <div><dt>Fachada</dt><dd>Pele de vidro e brises soleil</dd></div>
+        <div><dt>Local</dt><dd>Caxias do Sul, RS</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/dalia.jpg" width="1400" height="1000" srcset="img/dalia-440.jpg 440w, img/dalia-740.jpg 740w, img/dalia.jpg 1400w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="Centro de distribuição da Dália Alimentos ao anoitecer, com a área administrativa em pele de vidro"></div>
+  </div>
+
+  <div class="obra" id="oka">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Uso misto</span>
+      <h2 class="h3"><span class="obra__n">03</span>OKA Floripa</h2>
+      <p class="obra__line">Uso misto na Praia do Campeche, no sul da Ilha de Florianópolis. O programa foi desenhado em torno de morar, trabalhar e viver no mesmo endereço.</p>
+      <dl class="obra__meta">
+        <div><dt>Programa</dt><dd>Morar, trabalhar e viver</dd></div>
+        <div><dt>Local</dt><dd>Praia do Campeche, SC</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/oka.jpg" width="1400" height="1000" srcset="img/oka-440.jpg 440w, img/oka-740.jpg 740w, img/oka.jpg 1400w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="Térreo comercial do OKA Floripa, com mesas na calçada sob as palmeiras"></div>
+  </div>
+
+  <div class="obra" id="ekos">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Saúde integrativa</span>
+      <h2 class="h3"><span class="obra__n">04</span>Ekos</h2>
+      <p class="obra__line">Um ecossistema de saúde integrativa. A fachada leva brises verticais em forma helicoidal, que acompanham toda a altura do prédio e filtram o sol da rua.</p>
+      <dl class="obra__meta">
+        <div><dt>Fachada</dt><dd>Brises helicoidais</dd></div>
+        <div><dt>Local</dt><dd>Caxias do Sul, RS</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/ekos.jpg" width="1400" height="1000" srcset="img/ekos-440.jpg 440w, img/ekos-740.jpg 740w, img/ekos.jpg 1400w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="Fachada do Ekos ao entardecer, com os brises verticais helicoidais iluminados"></div>
+  </div>
+
+  <div class="obra" id="wellmix">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Varejo e uso misto</span>
+      <h2 class="h3"><span class="obra__n">05</span>Well Mix</h2>
+      <p class="obra__line">A fita de vitrines corre sob marquises arborizadas, que dão sombra à calçada inteira.</p>
+      <dl class="obra__meta">
+        <div><dt>Corpo principal</dt><dd>90 metros de extensão</dd></div>
+        <div><dt>Local</dt><dd>Caxias do Sul, RS</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/wellmix.jpg" width="1400" height="1000" srcset="img/wellmix-440.jpg 440w, img/wellmix-700.jpg 700w, img/wellmix.jpg 1400w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="Fita de vitrines do Well Mix sob as marquises arborizadas"></div>
+  </div>
+
+  <div class="obra" id="trip">
+    <div class="obra__id">
+      <span class="chip" style="align-self:flex-start">Residencial</span>
+      <h2 class="h3"><span class="obra__n">06</span>TRIP Home</h2>
+      <p class="obra__line">Residencial no bairro Petrópolis, na zona leste. A zona é estritamente residencial e limita a altura das construções, então a vista da cidade fica.</p>
+      <dl class="obra__meta">
+        <div><dt>Zoneamento</dt><dd>Estritamente residencial</dd></div>
+        <div><dt>Local</dt><dd>Bairro Petrópolis, Caxias do Sul</dd></div>
+      </dl>
+    </div>
+    <div class="obra__shot"><img src="img/trip.jpg" width="1400" height="1000" srcset="img/trip-440.jpg 440w, img/trip-740.jpg 740w, img/trip.jpg 1400w" sizes="(max-width:1023px) 100vw, 60vw" loading="lazy" alt="O TRIP Home visto da rua, no bairro Petrópolis"></div>
+  </div>
+
+  <!-- ====================================================== chamada -->
+  <div class="row">
+    <div class="cell"><p class="eyebrow">Conversa</p></div>
+    <div class="cell cell--2">
+      <h2 class="h2">Tem um terreno <span class="it">em mente</span>? Vamos conversar.</h2>
+      <p class="lead" style="margin-top:22px">O escritório entra antes do desenho, na leitura do que o terreno comporta, e sai depois da aprovação.</p>
+      <p style="margin-top:32px"><span class="mark"><span></span><a href="index.html#contato">Agendar uma conversa</a><span></span></span></p>
+    </div>
+  </div>
+
+</div>
+</main>
+
+
+<footer class="sheet">
+  <div class="row">
+    <div class="cell">
+      <p class="h3" style="max-width:16ch"><span class="it">Rio Grande do Sul</span> e Santa Catarina</p>
+      <p class="small" style="margin-top:16px">As obras deste site estão em Caxias do Sul e em Florianópolis.</p>
+    </div>
+    <div class="cell">
+      <p class="small" style="margin-bottom:10px">Páginas</p>
+      <ul class="foot-links">
+        <li><a href="index.html#empresa">Escritório</a></li>
+        <li><a href="projetos.html">Obras</a></li>
+        <li><a href="index.html#servicos">Serviços</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="cell">
+      <p class="small" style="margin-bottom:10px">Escritório</p>
+      <p class="small">Hera Centro Empresarial<br>Rua Vereador Mário Pezzi<br>Bairro Exposição, Caxias do Sul, RS</p>
+      <p class="small" style="margin-top:14px"><a class="ul-link" href="mailto:leco@agra.arq.br">leco@agra.arq.br</a></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="cell cell--3">
+      <p class="foot-note"><span>© 2026 AGRA Arquitetura</span><span>Caxias do Sul, RS</span><span>Fotografias e renders cedidos pelo escritório</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'), d=document.getElementById('drawer');
+  if(!b||!d)return;
+  b.addEventListener('click',function(){
+    var open=d.hasAttribute('data-open');
+    if(open){d.removeAttribute('data-open');b.setAttribute('aria-expanded','false');}
+    else{d.setAttribute('data-open','');b.setAttribute('aria-expanded','true');}
+  });
+  d.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){d.removeAttribute('data-open');b.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
+</body>
+</html>
